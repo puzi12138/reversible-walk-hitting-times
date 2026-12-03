@@ -13,7 +13,7 @@ The one-vertex graph satisfies both conditions vacuously. Whenever the second co
 
 ## 1. A path expansion for the hitting-time transform
 
-Set $`c_{uv}=0`$ for distinct nonadjacent vertices. Let $`L`$ be the conductance Laplacian, with entries $`L_{uv}=-c_{uv}`$ for $`u\ne v`$ and $`L_{uu}=\sum_{v\ne u}c_{uv}`$. Write $`M=\operatorname{diag}(m_u)`$. For every nonempty proper subset $`U`$ of $`V`$, put
+Set $`c_{uv}=0`$ for distinct nonadjacent vertices. Let $`L`$ be the conductance Laplacian, with entries $`L_{uv}=-c_{uv}`$ for $`u\ne v`$ and $`L_{uu}=\sum_{v\ne u}c_{uv}`$. Write $`M=\mathrm{diag}(m_u)`$. For every nonempty proper subset $`U`$ of $`V`$, put
 
 ```math
 A_U(s)=L_{UU}+sM_{UU},\qquad G_U(s)=A_U(s)^{-1}.
@@ -113,8 +113,8 @@ Here $`c_{xy}=0`$. Write $`J=\lbrace u_1,u_2\rbrace`$ for the two centers and $`
 ```math
 \begin{aligned}
 K&=A_{JJ}-A_{JO}A_{OO}^{-1}A_{OJ}
-=\begin{pmatrix} U&-B\\ -B&V_0\end{pmatrix},\\
-K^{-1}&=(G_I)_{JJ},\qquad c_{xI}G_Ic_{Iy}=a^{\top}K^{-1}b.
+=\begin{pmatrix} U&-B\\ -B&V_0\end{pmatrix},
+\\ K^{-1}&=(G_I)_{JJ},\qquad c_{xI}G_Ic_{Iy}=a^{\top}K^{-1}b.
 \end{aligned}
 ```
 
@@ -136,13 +136,13 @@ where
 
 ```math
 \begin{aligned}
-w&=(\sqrt{a_2b_2},-\sqrt{a_1b_1})^{\top},\\
-v&=(\sqrt{a_1b_1},\sqrt{a_2b_2})^{\top},\\
-h&=w^{\top}Kw,\qquad \delta=(\sqrt{a_1b_2}-\sqrt{a_2b_1})^2 .
+w&=(\sqrt{a_2b_2},-\sqrt{a_1b_1})^{\top},
+\\ v&=(\sqrt{a_1b_1},\sqrt{a_2b_2})^{\top},
+\\ h&=w^{\top}Kw,\qquad \delta=(\sqrt{a_1b_2}-\sqrt{a_2b_1})^2 .
 \end{aligned}
 ```
 
-Indeed, the numerator $`a^{\top}\operatorname{adj}(K)b`$ equals $`a_1b_1V_0+a_2b_2U+(a_1b_2+a_2b_1)B=h+\delta B`$. Two quadratic forms determine the function classes of both factors in (5).
+Indeed, the numerator $`a^{\top}\,\mathrm{adj}(K)b`$ equals $`a_1b_1V_0+a_2b_2U+(a_1b_2+a_2b_1)B=h+\delta B`$. Two quadratic forms determine the function classes of both factors in (5).
 
 - The formula for the inverse of a two-by-two matrix gives $`h/\det K=v^{\top}K^{-1}v`$. Extending $`v`$ by zero on $`O`$ writes this as a quadratic form in $`G_I`$. It belongs to $`\mathcal{S}_1`$.
 - Define the injective map $`T(t,z)=(tw,z)`$ in the coordinate order $`J,O`$. Both $`T^{\top}L_{II}T`$ and $`T^{\top}M_{II}T`$ are positive definite. Eliminating $`z`$ from $`T^{\top}A_I(s)T`$ gives the scalar $`h`$. The first diagonal entry of the inverse of this compressed matrix is therefore $`1/h`$, so $`1/h\in\mathcal{S}_1`$.
@@ -167,12 +167,12 @@ Each factor is a hitting-time transform on the **whole graph**. It includes time
 
 ## 6. A long cycle produces a zero in the right half-plane
 
-The Laplace transform $`F`$ of an infinitely divisible law on $`[0,\infty)`$ has no zeros in $`\operatorname{Re}s>0`$. Indeed, for every $`n\ge1`$, the transform $`F_n`$ of an $`n`$th convolution root is holomorphic there, and $`F=F_n^n`$ by the identity theorem. A zero of finite order $`k`$ would force $`n`$ to divide $`k`$ for every $`n`$. The function $`F`$ is strictly positive on the positive real axis.
+The Laplace transform $`F`$ of an infinitely divisible law on $`[0,\infty)`$ has no zeros in $`\mathrm{Re}\,s>0`$. Indeed, for every $`n\ge1`$, the transform $`F_n`$ of an $`n`$th convolution root is holomorphic there, and $`F=F_n^n`$ by the identity theorem. A zero of finite order $`k`$ would force $`n`$ to divide $`k`$ for every $`n`$. The function $`F`$ is strictly positive on the positive real axis.
 
 Take a cycle of length $`d+2`$, with adjacent vertices $`x,y`$. Give the edge $`xy`$ conductance $`a>0`$, all edges on the other path $`x,v_1,\ldots,v_d,y`$ conductance $`1`$, and every vertex mass $`1`$. Put
 
 ```math
-T_d=\operatorname{tridiag}(-1,2,-1),\qquad
+T_d=\mathrm{tridiag}(-1,2,-1),\qquad
 p_d(s)=\det(sI_d+T_d).
 ```
 
@@ -203,7 +203,7 @@ q_1q_2=c_1c_2<(c_0+c_1c_2)c_3=q_0q_3,
 
 since $`c_0>0`$ and $`c_3\ge1`$. Hence $`Q`$ has a zero in the open right half-plane.
 
-**A cycle inside an arbitrary graph.** Fix the preceding conductances on a simple cycle and give every other edge, including each chord, conductance $`\varepsilon>0`$. Keep all masses equal to $`1`$. At $`\varepsilon=0`$ the vertices off the cycle are isolated. Even then $`sI_D+L_{DD}`$ is invertible for $`\operatorname{Re}s>0`$, since $`L_{DD}`$ is positive semidefinite. On a small closed disk about the chosen cycle zero, contained in that half-plane with no zero on its boundary, continuity of matrix inversion gives uniform convergence of $`e_x^{\top}G_D(s)c_{Dy}`$ to the cycle transform as $`\varepsilon\downarrow0`$. Rouché's theorem preserves the number of zeros in the disk, counted with multiplicity. Choosing a sufficiently small positive rational $`\varepsilon`$ therefore gives a failure of infinite divisibility on the original graph. This proves necessity and completes the classification.
+**A cycle inside an arbitrary graph.** Fix the preceding conductances on a simple cycle and give every other edge, including each chord, conductance $`\varepsilon>0`$. Keep all masses equal to $`1`$. At $`\varepsilon=0`$ the vertices off the cycle are isolated. Even then $`sI_D+L_{DD}`$ is invertible for $`\mathrm{Re}\,s>0`$, since $`L_{DD}`$ is positive semidefinite. On a small closed disk about the chosen cycle zero, contained in that half-plane with no zero on its boundary, continuity of matrix inversion gives uniform convergence of $`e_x^{\top}G_D(s)c_{Dy}`$ to the cycle transform as $`\varepsilon\downarrow0`$. Rouché's theorem preserves the number of zeros in the disk, counted with multiplicity. Choosing a sufficiently small positive rational $`\varepsilon`$ therefore gives a failure of infinite divisibility on the original graph. This proves necessity and completes the classification.
 
 ## Relation to earlier results
 
@@ -213,4 +213,4 @@ The endpoint law for a birth-and-death chain is the classical sum of independent
 
 Successive diagonal Green factors also appear in Lawler's formula for the weight of a loop-erased path. Conditional on the loop-erased path, the associated loop segments are independent. In the transfer-function setting, Herman, Martinec and Šebek give the numerator as a sum of path weights times the principal determinants left after deleting those paths. Equation (1) derives the continuous-time hitting formula directly from the Dirichlet equations. [Lawler, Proposition 3.2](https://arxiv.org/pdf/1709.07531#page=13) · [Lawler, Proposition 4.6](https://arxiv.org/pdf/1709.07531#page=20) · [Herman, Martinec and Šebek, Theorem 9, equation (43)](https://arxiv.org/pdf/1512.05222#page=7)
 
-Abad Torres and Roy studied transmission zeros created by a weak short path and a stronger long alternative. Abad Torres's dissertation gives conditions for zeros in the closed right half-plane for a directed weak edge and an alternative path. The connection with hitting times follows from the full resolvent $`R(s)=(L+sM)^{-1}`$. Restricting $`(L+sM)R(s)e_y=e_y`$ to $`D`$ gives $`R_{xy}(s)=H_{xy}(s)R_{yy}(s)`$. The spectral expansion of $`R_{yy}`$ has nonnegative residues and strictly positive real part for $`\operatorname{Re}s>0`$. Thus $`R_{xy}`$ and $`H_{xy}`$ have exactly the same zeros there. Section 6 realizes this mechanism with symmetric jump rates and a zero strictly in the open right half-plane. [Abad Torres and Roy, *Automatica* 61 (2015), 73–79](https://api.crossref.org/works/10.1016/j.automatica.2015.07.034) · [Journal abstract](https://www.bu.edu/anderssonlab/files/2009/10/journalUpdates_201509.pdf#page=12) · [Abad Torres, doctoral dissertation, Chapter 5, Theorem 17, pp. 140–141](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Controlling-Complex-Network-Dynamics-using-Sparse/99900581733601842)
+Abad Torres and Roy studied transmission zeros created by a weak short path and a stronger long alternative. Abad Torres's dissertation gives conditions for zeros in the closed right half-plane for a directed weak edge and an alternative path. The connection with hitting times follows from the full resolvent $`R(s)=(L+sM)^{-1}`$. Restricting $`(L+sM)R(s)e_y=e_y`$ to $`D`$ gives $`R_{xy}(s)=H_{xy}(s)R_{yy}(s)`$. The spectral expansion of $`R_{yy}`$ has nonnegative residues and strictly positive real part for $`\mathrm{Re}\,s>0`$. Thus $`R_{xy}`$ and $`H_{xy}`$ have exactly the same zeros there. Section 6 realizes this mechanism with symmetric jump rates and a zero strictly in the open right half-plane. [Abad Torres and Roy, *Automatica* 61 (2015), 73–79](https://api.crossref.org/works/10.1016/j.automatica.2015.07.034) · [Journal abstract](https://www.bu.edu/anderssonlab/files/2009/10/journalUpdates_201509.pdf#page=12) · [Abad Torres, doctoral dissertation, Chapter 5, Theorem 17, pp. 140–141](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Controlling-Complex-Network-Dynamics-using-Sparse/99900581733601842)

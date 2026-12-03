@@ -15,7 +15,7 @@
 
 ## 1. 命中变换与唯一通路
 
-令 $`L`$ 为电导拉普拉斯矩阵，对角元为总电导，非对角元为 $`-c_{uv}`$，无边时约定 $`c_{uv}=0`$。用 $`c_{Uy}`$ 表示由 $`c_{uy}`$（$`u\in U`$）组成的列向量，令 $`M=\operatorname{diag}(m_u)`$。对非空真子集 $`U\subsetneq V`$ 定义
+令 $`L`$ 为电导拉普拉斯矩阵，对角元为总电导，非对角元为 $`-c_{uv}`$，无边时约定 $`c_{uv}=0`$。用 $`c_{Uy}`$ 表示由 $`c_{uy}`$（$`u\in U`$）组成的列向量，令 $`M=\mathrm{diag}(m_u)`$。对非空真子集 $`U\subsetneq V`$ 定义
 
 ```math
  A_U(s)=L_{UU}+sM_{UU},\qquad G_U(s)=A_U(s)^{-1}.
@@ -84,10 +84,10 @@ $`\log(1+s/a)=\int_0^\infty (1-e^{-st})e^{-at}\,dt/t`$
 - 若 $`C,P`$ 为实对称正定矩阵，则对任意实向量 $`z`$，有 $`z^{\mathsf T}(C+sP)^{-1}z=\sum_j r_j/(s+\lambda_j)\in\mathcal{S}_1`$。其中 $`\lambda_j>0`$ 是 $`P^{-1/2}CP^{-1/2}`$ 的特征值，$`r_j\ge0`$ 是向量 $`P^{-1/2}z`$ 在相应正交特征基下的坐标平方。
 - $`\mathcal{S}_1\subseteq\mathcal{S}_2`$，因为 $`(s+a)^{-1}=\int_a^\infty(s+t)^{-2}\,dt`$。两个 $`\mathcal{S}_1`$ 函数的乘积属于 $`\mathcal{S}_2`$，只须将下式在两个正测度下积分并展开常数项。
 
-  ```math
-  \frac{1}{(s+a)(s+b)}
-   =\int_0^1\frac{d\theta}{(s+\theta a+(1-\theta)b)^2}.
-  ```
+```math
+\frac{1}{(s+a)(s+b)}
+ =\int_0^1\frac{d\theta}{(s+\theta a+(1-\theta)b)^2}.
+```
 
 - $`\mathcal{S}_2`$ 对非负线性组合封闭。若各因子归一化后是无限可分律的变换，则乘积归一化后也是，因为无限可分律对卷积封闭。
 
@@ -117,8 +117,8 @@ $`B`$ 有环。若先取到三角形，就在三角形上加一条这样的耳�
 
 ```math
 \begin{array}{rl}
-  a_i&=c_{xu_i},\qquad b_i=c_{u_i y},\\
-  K&=A_{JJ}-A_{JO}A_{OO}^{-1}A_{OJ}
+  a_i&=c_{xu_i},\qquad b_i=c_{u_i y},
+  \\ K&=A_{JJ}-A_{JO}A_{OO}^{-1}A_{OJ}
     =\begin{pmatrix}U&-B\\-B&V_0\end{pmatrix}.
 \end{array}
 ```
@@ -138,9 +138,9 @@ $`B`$ 有环。若先取到三角形，就在三角形上加一条这样的耳�
 
 ```math
 \begin{array}{rl}
-w&=(\sqrt{a_2b_2},-\sqrt{a_1b_1})^{\mathsf T},\\
-v&=(\sqrt{a_1b_1},\sqrt{a_2b_2})^{\mathsf T},\\
-h&=w^{\mathsf T}Kw,\qquad
+w&=(\sqrt{a_2b_2},-\sqrt{a_1b_1})^{\mathsf T},
+\\ v&=(\sqrt{a_1b_1},\sqrt{a_2b_2})^{\mathsf T},
+\\ h&=w^{\mathsf T}Kw,\qquad
 \delta=(\sqrt{a_1b_2}-\sqrt{a_2b_1})^2.
 \end{array}
 ```
@@ -149,9 +149,9 @@ h&=w^{\mathsf T}Kw,\qquad
 
 ```math
 \begin{array}{rl}
-a^{\mathsf T}\operatorname{adj}(K)b
- &=a_1b_1V_0+a_2b_2U+(a_1b_2+a_2b_1)B\\
- &=h+\delta B.
+a^{\mathsf T}\,\mathrm{adj}(K)b
+ &=a_1b_1V_0+a_2b_2U+(a_1b_2+a_2b_1)B
+ \\ &=h+\delta B.
 \end{array}
 ```
 
@@ -192,7 +192,7 @@ a^{\mathsf T}\operatorname{adj}(K)b
 先取一个长度为 $`d+2`$ 的环，$`d\ge3`$。令相邻顶点 $`x,y`$ 间的直接边电导为 $`a>0`$，另一条路径 $`x,v_1,\ldots,v_d,y`$ 的所有边电导均为 $`1`$，全部质量也取 $`1`$。令
 
 ```math
- T_d=\operatorname{tridiag}(-1,2,-1),\qquad p_d(s)=\det(sI_d+T_d).
+ T_d=\mathrm{tridiag}(-1,2,-1),\qquad p_d(s)=\det(sI_d+T_d).
 ```
 
 $`T_d`$ 的阶数为 $`d`$。在 (1) 中，两条简单路的行列式分别望远镜消去，得到
@@ -236,7 +236,7 @@ q_1q_2=c_1c_2<(c_0+c_1c_2)c_3=q_0q_3,
 
 因为 $`c_3\ge1`$。故此选择给出的命中变换在开右半平面也有零点。
 
-**含有长环的图。** 设 $`G`$ 含有上述长环，允许有弦和环外顶点。保留环上所取电导，给所有其余边统一赋电导 $`\varepsilon>0`$，仍取全体质量为 $`1`$。在 $`\varepsilon=0`$ 时，环外点孤立。对于 $`\operatorname{Re}s>0`$，$`sI+L_{DD}`$ 仍可逆，因为 $`L_{DD}`$ 半正定。因而在上述零点附近一个闭圆盘上，由矩阵求逆的连续性及紧性，第 1 节的 $`e_x^{\mathsf T} G_D c_{Dy}`$ 随 $`\varepsilon\downarrow0`$ 一致收敛到环上的 (7)。取圆周无零点，再用 Rouché 定理，圆盘内的零点总数（计重数）在充分小的正 $`\varepsilon`$ 下保持不变。环上采用上述有理电导，再取充分小的正有理数 $`\varepsilon`$，即可在原图上以全体质量为 $`1`$、全体电导为正有理数得到非无限可分的命中时间。这就证明了必要性。
+**含有长环的图。** 设 $`G`$ 含有上述长环，允许有弦和环外顶点。保留环上所取电导，给所有其余边统一赋电导 $`\varepsilon>0`$，仍取全体质量为 $`1`$。在 $`\varepsilon=0`$ 时，环外点孤立。对于 $`\mathrm{Re}\,s>0`$，$`sI+L_{DD}`$ 仍可逆，因为 $`L_{DD}`$ 半正定。因而在上述零点附近一个闭圆盘上，由矩阵求逆的连续性及紧性，第 1 节的 $`e_x^{\mathsf T} G_D c_{Dy}`$ 随 $`\varepsilon\downarrow0`$ 一致收敛到环上的 (7)。取圆周无零点，再用 Rouché 定理，圆盘内的零点总数（计重数）在充分小的正 $`\varepsilon`$ 下保持不变。环上采用上述有理电导，再取充分小的正有理数 $`\varepsilon`$，即可在原图上以全体质量为 $`1`$、全体电导为正有理数得到非无限可分的命中时间。这就证明了必要性。
 
 ## 7. 相关结论与文献
 
@@ -250,4 +250,4 @@ q_1q_2=c_1c_2<(c_0+c_1c_2)c_3=q_0q_3,
 
 5. **二阶 Stieltjes 函数。** 第 2、4 节使用的解析结果来自 Kristiansen 对 Steutel 猜想的证明。Berg、Koumandos 与 Pedersen 的定理 2.1 给出含非负常数项的广义 Stieltjes 形式。[G. K. Kristiansen，*A Proof of Steutel’s Conjecture*，1994](https://api.crossref.org/works/10.1214/aop/1176988867) · [C. Berg、S. Koumandos、H. L. Pedersen，*Nielsen’s Beta Function and Some Infinitely Divisible Distributions*，定理 2.1](https://arxiv.org/pdf/1905.04131#page=5)
 
-6. **网络传输零点。** Abad Torres 与 Roy 研究了网络中低权短路与高权长路并存时的右半平面传输零点。Abad Torres 博士论文第 5 章的定理 17 给出在有向网络中，一条低权边及其替代路径产生闭右半平面零点的条件。为与本文对照，令 $`R(s)=(L+sM)^{-1}`$。把 $`(L+sM)R(s)e_y=e_y`$ 限制到 $`D=V\setminus\{y\}`$，得到 $`R_{xy}(s)=H_{xy}(s)R_{yy}(s)`$。由质量归一化后的谱展开，$`\operatorname{Re} R_{yy}(s)>0`$ 在 $`\operatorname{Re}s>0`$ 成立，故 $`R_{xy}`$ 与 $`H_{xy}`$ 在这个半平面有相同的零点。第 6 节直接算出单位顶点质量五环的零点，并将长环障碍推广到包含该环的任何图。[J. Abad Torres 与 S. Roy，*Graph-Theoretic Analysis of Network Input–Output Processes*，2015](https://api.crossref.org/works/10.1016/j.automatica.2015.07.034) · [期刊摘要](https://www.bu.edu/anderssonlab/files/2009/10/journalUpdates_201509.pdf#page=12) · [J. Abad Torres，博士论文，第 5 章定理 17，第 140–141 页](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Controlling-Complex-Network-Dynamics-using-Sparse/99900581733601842)
+6. **网络传输零点。** Abad Torres 与 Roy 研究了网络中低权短路与高权长路并存时的右半平面传输零点。Abad Torres 博士论文第 5 章的定理 17 给出在有向网络中，一条低权边及其替代路径产生闭右半平面零点的条件。为与本文对照，令 $`R(s)=(L+sM)^{-1}`$。把 $`(L+sM)R(s)e_y=e_y`$ 限制到 $`D=V\setminus\{y\}`$，得到 $`R_{xy}(s)=H_{xy}(s)R_{yy}(s)`$。由质量归一化后的谱展开，$`\mathrm{Re}\,R_{yy}(s)>0`$ 在 $`\mathrm{Re}\,s>0`$ 成立，故 $`R_{xy}`$ 与 $`H_{xy}`$ 在这个半平面有相同的零点。第 6 节直接算出单位顶点质量五环的零点，并将长环障碍推广到包含该环的任何图。[J. Abad Torres 与 S. Roy，*Graph-Theoretic Analysis of Network Input–Output Processes*，2015](https://api.crossref.org/works/10.1016/j.automatica.2015.07.034) · [期刊摘要](https://www.bu.edu/anderssonlab/files/2009/10/journalUpdates_201509.pdf#page=12) · [J. Abad Torres，博士论文，第 5 章定理 17，第 140–141 页](https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Controlling-Complex-Network-Dynamics-using-Sparse/99900581733601842)
